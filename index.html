@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KVTS Teacher Activity Portal</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h2 {
+    color: #263b80;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.header h3 {
+    margin-top: 25px;
+    color: #334155;
+}
+
+label {
+    display: block;
+    margin: 20px 0 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #a5b4fc;
+    border-color: #4f46e5;
+}
+
+.upload-box {
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    border-radius: 8px;
+}
+
+.hint {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 8px;
+    background: #263b80;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e2f68;
+}
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+#status {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 999;
+}
+
+.modal-content {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+    width: 100%;
+    max-width: 380px;
+}
+
+.success-icon {
+    font-size: 55px;
+    color: #16a34a;
+}
+
+.modal-content h2 {
+    color: #15803d;
+}
+
+.modal-content button {
+    margin-top: 15px;
+}
+
+@media(max-width:480px) {
+    .container {
+        padding: 20px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h2>KRISHNA VIKASH TECHNO SCHOOL</h2>
+
+        <p>DURG | Teacher Daily Activity Report</p>
+
+        <hr>
+
+        <h3>CLASSROOM ACTIVITY SUBMISSION</h3>
+
+    </div>
+
+
+    <form id="activityForm">
+
+        <!-- TEACHER NAME -->
+
+        <label>Teacher Name *</label>
+
+        <select id="teacher" required>
+
+            <option value="">Select Teacher</option>
+
+            <option>MS. MAMTA</option>
+            <option>MS. DEEPSHIKHA</option>
+            <option>MS. AAGNA</option>
+            <option>MS. GITANJALI</option>
+            <option>MS. SANTOSHI</option>
+            <option>MS. RAM PYARI</option>
+            <option>MS. JAYANTI</option>
+            <option>MS. VANI</option>
+            <option>MS. KUSUM</option>
+            <option>MS. KARISHMA</option>
+            <option>MR. AMIT</option>
+            <option>MS. SUSHMA</option>
+            <option>MS. JYOTSHNA</option>
+            <option>MR. HIMANSHU</option>
+            <option>MS. PURVIKA</option>
+            <option>MS. RITU</option>
+            <option>MR. JAGDISH</option>
+            <option>MR. ADITYA</option>
+            <option>MR. ISHWAR</option>
+            <option>MR. MANOJ</option>
+            <option>MS. KHEMLATA</option>
+            <option>MS. KIRAN</option>
+
+        </select>
+
+
+        <!-- CLASS -->
+
+        <label>Class & Section *</label>
+
+        <select id="className" required>
+
+            <option value="">Select Class</option>
+
+            <option>Nursery</option>
+            <option>LKG</option>
+            <option>UKG</option>
+            <option>Class I</option>
+            <option>Class II</option>
+            <option>Class III</option>
+            <option>Class IV</option>
+            <option>Class V</option>
+            <option>Class VI</option>
+            <option>Class VII</option>
+            <option>Class VIII</option>
+            <option>Class IX</option>
+            <option>Class X</option>
+            <option>Class XI</option>
+            <option>Class XII</option>
+
+        </select>
+
+
+        <!-- PERIOD -->
+
+        <label>Period *</label>
+
+        <select id="period" required>
+
+            <option value="">Select Period</option>
+
+            <option>1st Period</option>
+            <option>2nd Period</option>
+            <option>3rd Period</option>
+            <option>4th Period</option>
+            <option>5th Period</option>
+            <option>6th Period</option>
+            <option>7th Period</option>
+            <option>8th Period</option>
+
+        </select>
+
+
+        <!-- PHOTO UPLOAD -->
+
+        <label>Upload Classroom Photos</label>
+
+        <div class="upload-box">
+
+            <input
+                type="file"
+                id="photos"
+                accept="image/*"
+                multiple
+            >
+
+            <div class="hint">
+                You can select multiple classroom photos.
+            </div>
+
+        </div>
+
+
+        <!-- VIDEO UPLOAD -->
+
+        <label>Upload Classroom Videos</label>
+
+        <div class="upload-box">
+
+            <input
+                type="file"
+                id="videos"
+                accept="video/*"
+                multiple
+            >
+
+            <div class="hint">
+                You can select multiple classroom videos.
+            </div>
+
+        </div>
+
+
+        <!-- SUBMIT BUTTON -->
+
+        <button type="submit" id="submitBtn">
+
+            SUBMIT ACTIVITY
+
+        </button>
+
+        <p id="status"></p>
+
+    </form>
+
+</div>
+
+
+<!-- SUCCESS POPUP -->
+
+<div class="modal" id="successModal">
+
+    <div class="modal-content">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Thank You!</h2>
+
+        <p>
+            Your classroom activity has been
+            submitted successfully.
+        </p>
+
+        <button type="button" onclick="closeModal()">
+
+            OK
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ==========================================
+// GOOGLE APPS SCRIPT WEB APP URL
+// ==========================================
+
+const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+
+// ==========================================
+// READ UPLOADED FILE
+// ==========================================
+
+function readFile(file, type) {
+
+    return new Promise((resolve, reject) => {
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+
+            resolve({
+
+                name: file.name,
+
+                mimeType: file.type,
+
+                type: type,
+
+                data: reader.result
+
+            });
+
+        };
+
+        reader.onerror = () => {
+
+            reject(
+                new Error("Unable to read " + file.name)
+            );
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+
+// ==========================================
+// FORM SUBMISSION
+// ==========================================
+
+const form = document.getElementById("activityForm");
+
+const submitBtn = document.getElementById("submitBtn");
+
+const statusText = document.getElementById("status");
+
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (
+        SCRIPT_URL ===
+        "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE"
+    ) {
+
+        alert("Please configure the Google Apps Script URL first.");
+
+        return;
+
+    }
+
+
+    submitBtn.disabled = true;
+
+    submitBtn.textContent = "Uploading...";
+
+    statusText.textContent =
+        "Please wait, submitting your activity...";
+
+
+    try {
+
+        const photos = Array.from(
+            document.getElementById("photos").files
+        );
+
+        const videos = Array.from(
+            document.getElementById("videos").files
+        );
+
+
+        // COMBINE PHOTOS AND VIDEOS
+
+        const allFiles = [
+
+            ...photos.map(file => ({
+                file: file,
+                type: "photo"
+            })),
+
+            ...videos.map(file => ({
+                file: file,
+                type: "video"
+            }))
+
+        ];
+
+
+        // TOTAL UPLOAD SIZE LIMIT: 15 MB
+
+        const totalSize = allFiles.reduce(
+
+            (total, item) => total + item.file.size,
+
+            0
+
+        );
+
+
+        if (totalSize > 15 * 1024 * 1024) {
+
+            throw new Error(
+                "Total upload size must be below 15 MB."
+            );
+
+        }
+
+
+        // CONVERT FILES
+
+        const files = await Promise.all(
+
+            allFiles.map(item =>
+
+                readFile(item.file, item.type)
+
+            )
+
+        );
+
+
+        // PREPARE FORM DATA
+
+        const formData = {
+
+            teacher: document.getElementById("teacher").value,
+
+            className: document.getElementById("className").value,
+
+            period: document.getElementById("period").value,
+
+            // Retained as empty fields for compatibility
+            // with the earlier Google Apps Script backend.
+
+            subject: "",
+
+            topic: "",
+
+            files: files
+
+        };
+
+
+        // SEND DATA TO GOOGLE APPS SCRIPT
+
+        const response = await fetch(SCRIPT_URL, {
+
+            method: "POST",
+
+            body: JSON.stringify(formData)
+
+        });
+
+
+        if (!response.ok) {
+
+            throw new Error("Server submission failed.");
+
+        }
+
+
+        const result = await response.json();
+
+
+        if (!result.success) {
+
+            throw new Error(
+                result.message || "Submission failed."
+            );
+
+        }
+
+
+        // SUCCESS
+
+        form.reset();
+
+        document.getElementById("successModal").style.display = "flex";
+
+
+    } catch (error) {
+
+        alert("Submission Error: " + error.message);
+
+    } finally {
+
+        submitBtn.disabled = false;
+
+        submitBtn.textContent = "SUBMIT ACTIVITY";
+
+        statusText.textContent = "";
+
+    }
+
+});
+
+
+// ==========================================
+// CLOSE SUCCESS POPUP
+// ==========================================
+
+function closeModal() {
+
+    document.getElementById("successModal").style.display = "none";
+
+}
+
+</script>
+
+</body>
+
+</html>
