@@ -4,9 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
+
 <title>KVTS Teacher Activity Portal</title>
 
 <style>
@@ -164,11 +166,11 @@ button:disabled {
 
         <h2>KRISHNA VIKASH TECHNO SCHOOL</h2>
 
-        <p>DURG | Teacher Daily Activity Report</p>
+        <p>DURG</p>
 
         <hr>
 
-        <h3>CLASSROOM ACTIVITY SUBMISSION</h3>
+        <h3>COFORCE PHONICS / SPOKEN ENGLISH</h3>
 
     </div>
 
@@ -202,7 +204,7 @@ button:disabled {
             <option>MS. KIRAN</option>
         </select>
 
-        <label>Class & Section *</label>
+        <label>Class &amp; Section *</label>
 
         <select id="className" required>
             <option value="">Select Class</option>
@@ -237,9 +239,22 @@ button:disabled {
             <option>8th Period</option>
         </select>
 
+        <!-- NEW TOPIC FIELD -->
+
+        <label>Topic *</label>
+
+        <input
+            type="text"
+            id="topic"
+            placeholder="Enter today's teaching topic"
+            maxlength="200"
+            required
+        >
+
         <label>Upload Classroom Photos</label>
 
         <div class="upload-box">
+
             <input
                 type="file"
                 id="photos"
@@ -250,11 +265,13 @@ button:disabled {
             <div class="hint">
                 You can select multiple classroom photos.
             </div>
+
         </div>
 
         <label>Upload Classroom Videos</label>
 
         <div class="upload-box">
+
             <input
                 type="file"
                 id="videos"
@@ -265,13 +282,14 @@ button:disabled {
             <div class="hint">
                 You can select multiple classroom videos.
             </div>
+
         </div>
 
         <button type="submit" id="submitBtn">
             SUBMIT ACTIVITY
         </button>
 
-        <p id="status"></p>
+        <p id="status" role="status" aria-live="polite"></p>
 
     </form>
 
@@ -303,19 +321,14 @@ button:disabled {
 <script>
 
 // ==========================================
-// WEBSITE URL
-// ==========================================
-
-const WEBSITE_URL =
-"https://purvikayadav.github.io/coforce_web/";
-
-
-// ==========================================
-// ACTUAL GOOGLE APPS SCRIPT URL
+// GOOGLE APPS SCRIPT WEB APP URL
 // ==========================================
 
 const SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycbz6Ohw0W17bpdhWjTVrSW_QB3dntEtdFn_sob_nGTk0bvO_vYe4uOEfltfj8wnftn3f/exec";
+
+const WEBSITE_URL =
+"https://purvikayadav.github.io/coforce_web/";
 
 
 // ==========================================
@@ -340,7 +353,11 @@ function readFile(file, type) {
         };
 
         reader.onerror = () => {
-            reject(new Error("Unable to read " + file.name));
+
+            reject(
+                new Error("Unable to read " + file.name)
+            );
+
         };
 
         reader.readAsDataURL(file);
@@ -351,7 +368,7 @@ function readFile(file, type) {
 
 
 // ==========================================
-// FORM SUBMISSION
+// FORM ELEMENTS
 // ==========================================
 
 const form = document.getElementById("activityForm");
@@ -361,9 +378,17 @@ const submitBtn = document.getElementById("submitBtn");
 const statusText = document.getElementById("status");
 
 
+// ==========================================
+// FORM SUBMISSION
+// ==========================================
+
 form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
+
+    if (!form.reportValidity()) {
+        return;
+    }
 
     submitBtn.disabled = true;
 
@@ -383,7 +408,7 @@ form.addEventListener("submit", async function(event) {
         );
 
 
-        // Combine uploaded files
+        // COMBINE PHOTOS AND VIDEOS
 
         const allFiles = [
 
@@ -400,7 +425,7 @@ form.addEventListener("submit", async function(event) {
         ];
 
 
-        // Maximum upload size: 15 MB
+        // CHECK FILE TYPES AND SIZE
 
         const totalSize = allFiles.reduce(
             (total, item) => total + item.file.size,
@@ -416,7 +441,10 @@ form.addEventListener("submit", async function(event) {
         }
 
 
-        // Convert files into Base64
+        // CONVERT FILES INTO BASE64
+
+        statusText.textContent =
+            "Preparing your photos and videos...";
 
         const files = await Promise.all(
 
@@ -427,24 +455,33 @@ form.addEventListener("submit", async function(event) {
         );
 
 
-        // Prepare submission data
+        // PREPARE SUBMISSION DATA
 
         const formData = {
 
             website: WEBSITE_URL,
 
-            teacher: document.getElementById("teacher").value,
+            teacher:
+                document.getElementById("teacher").value,
 
-            className: document.getElementById("className").value,
+            className:
+                document.getElementById("className").value,
 
-            period: document.getElementById("period").value,
+            period:
+                document.getElementById("period").value,
+
+            topic:
+                document.getElementById("topic").value.trim(),
 
             files: files
 
         };
 
 
-        // Send data to Google Apps Script
+        // SEND DATA TO GOOGLE APPS SCRIPT
+
+        statusText.textContent =
+            "Uploading...";
 
         const response = await fetch(SCRIPT_URL, {
 
@@ -456,7 +493,11 @@ form.addEventListener("submit", async function(event) {
 
 
         if (!response.ok) {
-            throw new Error("Server submission failed.");
+
+            throw new Error(
+                "Server submission failed. HTTP " + response.status
+            );
+
         }
 
 
@@ -472,27 +513,33 @@ form.addEventListener("submit", async function(event) {
         }
 
 
-        // Show popup after successful submission
+        // SUCCESS
 
         form.reset();
 
-        document.getElementById("successModal").style.display = "flex";
+        statusText.textContent = "";
+
+        document.getElementById("successModal")
+            .style.display = "flex";
 
 
     } catch (error) {
 
+        console.error("Submission error:", error);
+
         alert(
             "Submission Error: " + error.message +
-            "\n\nPlease check your Google Apps Script connection."
+            "\n\nPlease check your internet and Google Apps Script connection."
         );
+
+        statusText.textContent =
+            "Submission failed. Please try again.";
 
     } finally {
 
         submitBtn.disabled = false;
 
         submitBtn.textContent = "SUBMIT ACTIVITY";
-
-        statusText.textContent = "";
 
     }
 
@@ -505,7 +552,8 @@ form.addEventListener("submit", async function(event) {
 
 function closeModal() {
 
-    document.getElementById("successModal").style.display = "none";
+    document.getElementById("successModal")
+        .style.display = "none";
 
 }
 
