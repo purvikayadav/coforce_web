@@ -427,19 +427,6 @@ form.addEventListener("submit", async function(event) {
 
         // CHECK FILE TYPES AND SIZE
 
-        const totalSize = allFiles.reduce(
-            (total, item) => total + item.file.size,
-            0
-        );
-
-        if (totalSize > 15 * 1024 * 1024) {
-
-            throw new Error(
-                "Total upload size must be below 15 MB."
-            );
-
-        }
-
 
         // CONVERT FILES INTO BASE64
 
